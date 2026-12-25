@@ -1,0 +1,30 @@
+{
+  "id": "pobreza-uca",
+  "title": "Pobreza (UCA)",
+  "unit": "% das pessoas",
+  "kind": "taxa",
+  "frequency": "T",
+  "decimals": 1,
+  "source": {
+    "name": "Observatório da Dívida Social, Universidade Católica Argentina",
+    "url": "https://wadmin.uca.edu.ar/public/ckeditor/Prensa/Informes/2026-12-Prensa-ODSA-Informe-Pasado-Sin-Futuro.pdf",
+    "seriesId": "EDSA"
+  },
+  "indexable": false,
+  "caveats": [
+    "Medida só no 3º trimestre de cada ano. Usa a mesma cesta do INDEC, com outra pesquisa: amostra menor e mais periferias.",
+    "Copiada à mão da publicação original e conferida em 25/12/2026. Não se atualiza sozinha."
+  ],
+  "points": [
+    ["2017-09-30",28.2],
+    ["2018-09-30",33.6],
+    ["2019-09-30",39.9],
+    ["2020-09-30",44.7],
+    ["2021-09-30",42.4],
+    ["2022-09-30",43.1],
+    ["2023-09-30",44.7],
+    ["2024-09-30",45],
+    ["2025-09-30",36.3],
+    ["2026-09-30",43.4]
+  ]
+}

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
-  assertPlausible, deflate, extendIndex, monthEnd, monthlyChange, monthlyMean, monthlySum, normalize, toMonthEnd,
+  assertAnchor, assertPlausible, dayBefore, deflate, extendIndex, indexTo, monthEnd, monthlyChange, monthlyMean, monthlySum, normalize, rolling12,
+  toMonthEnd, toQuarterEnd,
 } from './transform.ts'
 
 test('monthEnd trata fevereiro bissexto e dezembro', () => {
@@ -47,4 +48,24 @@ test('assertPlausible recusa séries vazias, inválidas, atrasadas ou truncadas'
   assert.throws(() => assertPlausible([['2026-01-01', 1]], prev))
   assert.throws(() => assertPlausible([['2026-01-02', 1]], prev))
   assert.doesNotThrow(() => assertPlausible([...prev, ['2026-01-05', 3]], prev))
+})
+
+test('trimestres e semestres vão para o último dia do período', () => {
+  assert.deepEqual(toQuarterEnd([['2023-07-01', 5.7], ['2023-10-01', 5.7]]), [['2023-09-30', 5.7], ['2023-12-31', 5.7]])
+  assert.deepEqual(dayBefore([['2024-01-01', 41.7], ['2024-07-01', 52.9]]), [['2023-12-31', 41.7], ['2024-06-30', 52.9]])
+})
+
+test('assertAnchor acusa mudança de data na fonte', () => {
+  assert.doesNotThrow(() => assertAnchor([['2024-06-30', 52.9]], ['2024-06-30', 52.9]))
+  assert.throws(() => assertAnchor([['2023-12-31', 52.9]], ['2024-06-30', 52.9]), /mudado as datas/)
+})
+
+test('rolling12 exige 12 meses seguidos', () => {
+  const months = Array.from({ length: 13 }, (_, i): [string, number] => [monthEnd(`${2025 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}-01`), 1])
+  assert.deepEqual(rolling12(months), [['2025-12-31', 12], ['2026-01-31', 12]])
+  assert.deepEqual(rolling12(months.toSpliced(5, 1)), [])
+})
+
+test('indexTo usa a data pedida como 100', () => {
+  assert.deepEqual(indexTo([['2023-11-30', 50], ['2023-12-31', 40]], '2023-11-30'), [['2023-11-30', 100], ['2023-12-31', 80]])
 })

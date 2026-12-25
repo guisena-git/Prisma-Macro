@@ -46,7 +46,7 @@ export function App() {
   return (
     <>
       <header>
-        <h1>Prisma Macro <span>Argentina</span></h1>
+        <h1><a href={import.meta.env.BASE_URL}>Prisma Macro</a> <span>Argentina</span></h1>
         {manifest && <p className="note">Última coleta: {dateTime(manifest.checkedAt)}</p>}
       </header>
       <main>

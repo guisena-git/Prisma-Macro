@@ -17,6 +17,13 @@ npm run dev
 | `npm test` | Testa os cálculos da coleta |
 | `npm run build` | Verifica os tipos e gera o site em `dist` |
 
+## Páginas
+
+- `/`: **A Argentina melhorou com Milei?** Voto, resposta em uma frase, quatro cartões e os dois lados. As regras de comparação e os vereditos ficam em `src/veredito.ts`, com testes.
+- `/painel/`: todos os gráficos e a comparação entre séries.
+
+O voto fica só no navegador de quem responde.
+
 ## Como funciona
 
 - `scripts/catalog.ts` lista as séries, com unidade, fonte e ressalvas. Para adicionar uma, inclua-a ali e, se quiser um gráfico, em `GROUPS` no `src/App.tsx`.
@@ -24,9 +31,18 @@ npm run dev
 - Se uma fonte falhar, ou devolver uma série vazia ou truncada, o arquivo anterior é mantido, o site avisa no gráfico e o workflow termina com erro.
 - O site lê só os próprios JSON, então uma API fora do ar não quebra a página.
 
+## Dados atualizados à mão
+
+Ficam em `scripts/manual.ts`, porque não encontramos uma API para eles. Atualize quando sair um número novo:
+
+- **PIB e investimento** (INDEC, trimestral). Próxima divulgação: 18/03/2027.
+- **Pobreza da UCA** (anual, em dezembro).
+- **Desemprego:** só se o INDEC publicar um trimestre antes do datos.gob.ar.
+
 ## Regras dos dados
 
 - Valores em pesos (crédito e base monetária) são descontados da inflação.
+- O datos.gob.ar data a pobreza pelo dia seguinte ao fim do semestre. A coleta corrige e falha se a fonte mudar esse padrão.
 - As reservas são as **brutas**. As líquidas ainda não estão no site.
 - A comparação em base 100 aceita só preços e índices, nunca taxas, saldos ou fluxos.
 - Não há gráficos com dois eixos Y.

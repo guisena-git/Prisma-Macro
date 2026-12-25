@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-25T19:09:44.122Z",
+  "checkedAt": "2026-12-25T19:56:14.596Z",
   "series": [
     {
       "id": "inflacao-mensal",
@@ -20,7 +20,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 1.5,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "inflacao-nucleo",
@@ -41,7 +41,7 @@
       ],
       "lastDate": "2026-10-31",
       "lastValue": 1.5031,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "inflacao-12m",
@@ -62,7 +62,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 31.9,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "inflacao-esperada",
@@ -82,7 +82,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 23.5,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "ipc",
@@ -103,7 +103,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 12977.7211,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "dolar-atacado",
@@ -123,7 +123,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 1629.9277,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "dolar-blue",
@@ -144,7 +144,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 1705,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "dolar-ccl",
@@ -165,7 +165,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 1751.3,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "banda-piso",
@@ -185,7 +185,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 686.51,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "banda-teto",
@@ -205,7 +205,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 2022.91,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "reservas-brutas",
@@ -226,7 +226,7 @@
       ],
       "lastDate": "2026-12-22",
       "lastValue": 52115,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "compras-bcra",
@@ -246,7 +246,7 @@
       ],
       "lastDate": "2026-12-31",
       "lastValue": 613.95,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "risco-pais",
@@ -267,7 +267,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 791,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "atividade",
@@ -288,7 +288,7 @@
       ],
       "lastDate": "2026-08-31",
       "lastValue": 149.8907,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "credito-real",
@@ -309,7 +309,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 153.3097,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "base-monetaria-real",
@@ -329,7 +329,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 47.9894,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     },
     {
       "id": "juros-tamar",
@@ -349,7 +349,175 @@
       ],
       "lastDate": "2026-12-23",
       "lastValue": 24.625,
-      "fetchedAt": "2026-12-25T19:09:44.122Z"
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
+    },
+    {
+      "id": "pobreza",
+      "title": "Pobreza (INDEC)",
+      "unit": "% das pessoas",
+      "kind": "taxa",
+      "frequency": "S",
+      "decimals": 1,
+      "source": {
+        "name": "INDEC, via datos.gob.ar",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=64.2_POBLACION_NUA_0_0_34_74",
+        "seriesId": "64.2_POBLACION_NUA_0_0_34_74"
+      },
+      "indexable": false,
+      "caveats": [
+        "Pessoas em lares cuja renda não paga a cesta básica total, em 31 áreas urbanas.",
+        "Pesquisadores contestam o tamanho da queda: a cesta reflete hábitos de 2004 e a pesquisa passou a captar melhor a renda.",
+        "O datos.gob.ar data cada semestre pelo dia seguinte ao fim dele. Aqui a data foi corrigida e conferida com o relatório do INDEC."
+      ],
+      "lastDate": "2026-06-30",
+      "lastValue": 32.3,
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
+    },
+    {
+      "id": "pobreza-uca",
+      "title": "Pobreza (UCA)",
+      "unit": "% das pessoas",
+      "kind": "taxa",
+      "frequency": "T",
+      "decimals": 1,
+      "source": {
+        "name": "Observatório da Dívida Social, Universidade Católica Argentina",
+        "url": "https://wadmin.uca.edu.ar/public/ckeditor/Prensa/Informes/2026-12-Prensa-ODSA-Informe-Pasado-Sin-Futuro.pdf",
+        "seriesId": "EDSA"
+      },
+      "indexable": false,
+      "caveats": [
+        "Medida só no 3º trimestre de cada ano. Usa a mesma cesta do INDEC, com outra pesquisa: amostra menor e mais periferias.",
+        "Copiada à mão da publicação original e conferida em 25/12/2026. Não se atualiza sozinha."
+      ],
+      "lastDate": "2026-09-30",
+      "lastValue": 43.4,
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
+    },
+    {
+      "id": "desemprego",
+      "title": "Desemprego",
+      "unit": "% de quem trabalha ou procura trabalho",
+      "kind": "taxa",
+      "frequency": "T",
+      "decimals": 1,
+      "source": {
+        "name": "INDEC, via datos.gob.ar",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=42.3_EPH_PUNTUATAL_0_M_30",
+        "seriesId": "42.3_EPH_PUNTUATAL_0_M_30"
+      },
+      "indexable": false,
+      "caveats": [
+        "Pesquisa do INDEC em 31 áreas urbanas.",
+        "Os trimestres que ainda não chegaram ao datos.gob.ar são copiados do relatório do INDEC."
+      ],
+      "lastDate": "2026-09-30",
+      "lastValue": 8.3,
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
+    },
+    {
+      "id": "salario-real",
+      "title": "Salário formal privado, real",
+      "unit": "índice, nov/2023 = 100",
+      "kind": "indice",
+      "frequency": "M",
+      "decimals": 1,
+      "source": {
+        "name": "INDEC, via datos.gob.ar",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=149.1_SOR_PRIADO_OCTU_0_25",
+        "seriesId": "149.1_SOR_PRIADO_OCTU_0_25"
+      },
+      "indexable": true,
+      "caveats": [
+        "Índice de salários do INDEC para empregados registrados do setor privado, descontada a inflação. Não inclui informais, servidores nem aposentados.",
+        "A cesta do IPC ainda reflete os gastos das famílias em 2004."
+      ],
+      "lastDate": "2026-08-31",
+      "lastValue": 97.6897,
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
+    },
+    {
+      "id": "emprego-formal",
+      "title": "Empregos formais no setor privado",
+      "unit": "milhões de pessoas",
+      "kind": "saldo",
+      "frequency": "M",
+      "decimals": 2,
+      "source": {
+        "name": "Secretaria de Trabalho (SIPA), via datos.gob.ar",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=151.1_AARIADOTAC_2012_M_26",
+        "seriesId": "151.1_AARIADOTAC_2012_M_26"
+      },
+      "indexable": false,
+      "caveats": [
+        "Com ajuste sazonal. Não inclui informais, autônomos nem servidores."
+      ],
+      "lastDate": "2026-07-31",
+      "lastValue": 6.1068,
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
+    },
+    {
+      "id": "resultado-fiscal",
+      "title": "Resultado do governo em 12 meses, real",
+      "unit": "trilhões de pesos de 09/2026",
+      "kind": "fluxo",
+      "frequency": "M",
+      "decimals": 1,
+      "source": {
+        "name": "Ministério da Economia (IMIG), via datos.gob.ar",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.3_RESULTADO_ERO_0_M_20_25",
+        "seriesId": "452.3_RESULTADO_ERO_0_M_20_25"
+      },
+      "indexable": false,
+      "caveats": [
+        "Resultado financeiro do governo nacional: receitas menos gastos, já com os juros pagos. Soma de 12 meses, descontada a inflação.",
+        "Conta o dinheiro que entrou e saiu. Juros que se acumulam na dívida sem ser pagos não aparecem."
+      ],
+      "lastDate": "2026-09-30",
+      "lastValue": 1.0193,
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
+    },
+    {
+      "id": "pib",
+      "title": "PIB",
+      "unit": "índice, 3º tri/2023 = 100",
+      "kind": "indice",
+      "frequency": "T",
+      "decimals": 1,
+      "source": {
+        "name": "INDEC",
+        "url": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_oferta_demanda_desest_12_26.xls",
+        "seriesId": "PIB dessazonalizado"
+      },
+      "indexable": false,
+      "caveats": [
+        "Tudo o que o país produz, descontados os preços e o efeito da época do ano. O INDEC revisa os trimestres anteriores.",
+        "Copiada à mão da publicação original e conferida em 25/12/2026. Não se atualiza sozinha."
+      ],
+      "lastDate": "2026-09-30",
+      "lastValue": 101.0136,
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
+    },
+    {
+      "id": "investimento",
+      "title": "Investimento",
+      "unit": "índice, 3º tri/2023 = 100",
+      "kind": "indice",
+      "frequency": "T",
+      "decimals": 1,
+      "source": {
+        "name": "INDEC",
+        "url": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_oferta_demanda_desest_12_26.xls",
+        "seriesId": "FBCF dessazonalizada"
+      },
+      "indexable": false,
+      "caveats": [
+        "Gasto em máquinas, obras e equipamentos, descontados os preços e o efeito da época do ano.",
+        "Copiada à mão da publicação original e conferida em 25/12/2026. Não se atualiza sozinha."
+      ],
+      "lastDate": "2026-09-30",
+      "lastValue": 81.2134,
+      "fetchedAt": "2026-12-25T19:56:14.596Z"
     }
   ]
 }
