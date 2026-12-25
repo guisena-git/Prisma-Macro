@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useManifest, useSeries } from './data.ts'
 import { dateTime, day, num } from './format.ts'
 import {
@@ -35,6 +35,99 @@ function saveVote(vote: Vote) {
   }
 }
 
+/** As telas, na ordem. O rótulo aparece na navegação lateral e no botão que leva à próxima. */
+const PARTS = [
+  { id: 'pergunta', label: 'A pergunta' },
+  { id: 'resposta', label: 'A resposta em uma frase' },
+  { id: 'desde-quando', label: 'Desde quando?' },
+  ...TOPICS.map((t) => ({ id: t.id, label: t.question })),
+  { id: 'lados', label: 'O que cada lado diz?' },
+  { id: 'nao-da', label: 'O que ainda não dá para saber?' },
+  { id: 'de-novo', label: 'Mudou de ideia?' },
+]
+
+function goTo(id: string, block: ScrollLogicalPosition = 'start') {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.getElementById(id)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block })
+}
+
+/**
+ * Um giro da roda passa uma tela. Só com o encaixe do CSS, um giro curto não chega à metade da tela e ela volta.
+ * Toque e teclado já funcionam com o encaixe. Dentro de uma tela mais alta que a janela, a rolagem é a normal.
+ */
+function useWheelSteps() {
+  useEffect(() => {
+    let startedAt = 0
+    let lastEvent = 0
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
+      const now = performance.now()
+      const quiet = now - lastEvent
+      lastEvent = now
+      // Ignora a inércia do touchpad até haver uma pausa, com um limite para não prender ninguém.
+      const elapsed = now - startedAt
+      if (elapsed < 500 || (elapsed < 1200 && quiet < 150)) return e.preventDefault()
+
+      const middle = window.innerHeight / 2
+      const parts = [...document.querySelectorAll<HTMLElement>('.part')]
+      const i = parts.findIndex((p) => p.getBoundingClientRect().bottom > middle)
+      const box = parts[i]?.getBoundingClientRect()
+      if (!box) return
+      const down = e.deltaY > 0
+      if (down ? box.bottom > window.innerHeight + 2 : box.top < -2) return
+      const target = parts[i + (down ? 1 : -1)]
+      if (!target) return
+      e.preventDefault()
+      startedAt = now
+      goTo(target.id, !down && target.offsetHeight > window.innerHeight + 2 ? 'end' : 'start')
+    }
+    window.addEventListener('wheel', onWheel, { passive: false })
+    return () => window.removeEventListener('wheel', onWheel)
+  }, [])
+}
+
+/** Uma tela. Se o conteúdo não couber, ela cresce e a rolagem passa por dentro dela antes de seguir. */
+function Part({ id, className = '', children }: { id: string; className?: string; children: ReactNode }) {
+  const next = PARTS[PARTS.findIndex((p) => p.id === id) + 1]
+  return (
+    <section id={id} className={`part ${className}`} aria-labelledby={`${id}-titulo`}>
+      <div className="wrap part-body">{children}</div>
+      {next && (
+        <div className="wrap">
+          <button type="button" className="next" onClick={() => goTo(next.id)}>{next.label} <span aria-hidden="true">↓</span></button>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function Steps() {
+  useWheelSteps()
+  const [current, setCurrent] = useState(PARTS[0]!.id)
+  useEffect(() => {
+    // A faixa no meio da janela cruza uma tela por vez, mesmo quando ela é mais alta que a janela.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id)
+      },
+      { rootMargin: '-50% 0px -49% 0px' },
+    )
+    for (const p of PARTS) {
+      const el = document.getElementById(p.id)
+      if (el) observer.observe(el)
+    }
+    return () => observer.disconnect()
+  }, [])
+  const dark = current === 'pergunta' || current === 'de-novo'
+  return (
+    <nav className={`steps ${dark ? 'on-dark' : ''}`} aria-label="Partes da página">
+      {PARTS.map((p) => (
+        <a key={p.id} href={`#${p.id}`} aria-label={p.label} aria-current={current === p.id ? 'step' : undefined}><span>{p.label}</span></a>
+      ))}
+    </nav>
+  )
+}
+
 export function Melhorou() {
   const [vote, setVote] = useState(readVote)
   const { data: manifest, error: manifestError } = useManifest()
@@ -45,13 +138,12 @@ export function Melhorou() {
   const cast = (v: Vote) => {
     setVote(v)
     saveVote(v)
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    document.getElementById('resposta')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+    goTo('resposta')
   }
 
   return (
     <>
-      <header className="hero">
+      <header id="pergunta" className="hero part">
         <nav className="bar" aria-label="Site">
           <strong>Prisma Macro</strong>
           <a href={`${import.meta.env.BASE_URL}painel/`}>Todos os gráficos</a>
@@ -70,18 +162,11 @@ export function Melhorou() {
           </p>
         </div>
       </header>
-      <main id="resposta">
-        {error && <p className="wrap" role="alert">Não foi possível carregar os dados: {error}</p>}
-        {!error && !(files && manifest) && <p className="wrap loading">Carregando os dados…</p>}
+      <main>
+        {error && <p id="resposta" className="wrap loading" role="alert">Não foi possível carregar os dados: {error}</p>}
+        {!error && !(files && manifest) && <p id="resposta" className="wrap loading">Carregando os dados…</p>}
         {files && manifest && <Answer files={files} manifest={manifest} vote={vote} />}
       </main>
-      <footer className="wrap">
-        <p>
-          Fontes: INDEC, BCRA e Ministério da Economia da Argentina (parte via datos.gob.ar), ArgentinaDatos e Observatório da Dívida Social da UCA.
-          Os dados podem ser revisados pelas fontes.
-        </p>
-        {manifest && <p>Última coleta: {dateTime(manifest.checkedAt)}.</p>}
-      </footer>
     </>
   )
 }
@@ -97,39 +182,33 @@ function Answer({ files, manifest, vote }: { files: Files; manifest: Manifest; v
 
   return (
     <>
-      <section className="wrap answer" aria-labelledby="em-uma-frase">
-        <h2 id="em-uma-frase">Depende de onde você olha</h2>
+      <Steps />
+      <Part id="resposta" className="answer">
+        <h2 id="resposta-titulo">Depende de onde você olha</h2>
         <p className="sentence">{answer(files)}</p>
-      </section>
-
-      <section className="wrap" aria-labelledby="desde-quando">
-        <h2 id="desde-quando">E depende de desde quando</h2>
-        <p>Troque o ponto de partida e veja a resposta mudar.</p>
-        <div className="starts-bar">
-          <div className="starts" role="group" aria-label="Comparar o dado mais recente com">
-            {STARTS.map((s) => (
-              <button key={s.id} type="button" aria-pressed={start === s.id} onClick={() => setStart(s.id)}>{s.label}</button>
-            ))}
-          </div>
-        </div>
-        <p className="why">{STARTS.find((s) => s.id === start)!.why}</p>
-        <Prism rays={topics.map((t) => ({ title: t.topic.title, result: t.result }))} />
         {stale.length > 0 && (
-          <p className="why" role="status">A última coleta falhou para {stale.map((s) => s.title).join(', ')}. Os cartões mostram o último dado obtido.</p>
+          <p className="why" role="status">A última coleta falhou para {stale.map((s) => s.title).join(', ')}. A página mostra o último dado obtido.</p>
         )}
-        <div className="cards">
-          {topics.map(({ topic, rows, result }) => (
-            <Card key={topic.id} topic={topic} rows={rows} result={result} files={files} />
-          ))}
-        </div>
-        <p className="why">
-          “Misto” quer dizer que uns indicadores melhoraram e outros não. “Contestado” quer dizer que duas medições da mesma coisa não concordam.
-        </p>
-      </section>
+      </Part>
 
-      <section className="wrap" aria-labelledby="lados">
-        <h2 id="lados">O que cada lado diz</h2>
-        <p>Os dois usam dados verdadeiros. Aqui, a comparação é sempre com antes de Milei.</p>
+      <Part id="desde-quando">
+        <h2 id="desde-quando-titulo">E depende de desde quando</h2>
+        <p className="intro">Troque o ponto de partida e veja a resposta mudar.</p>
+        <Starts value={start} onChange={setStart} />
+        <p className="why">{STARTS.find((s) => s.id === start)!.why}</p>
+        <Prism rays={topics.map((t) => ({ id: t.topic.id, title: t.topic.title, result: t.result }))} />
+        <p className="why">
+          “Misto”: uns indicadores melhoraram e outros não. “Contestado”: duas medições da mesma coisa não concordam.
+        </p>
+      </Part>
+
+      {topics.map(({ topic, rows, result }) => (
+        <TopicPart key={topic.id} topic={topic} rows={rows} result={result} files={files} start={start} onStart={setStart} />
+      ))}
+
+      <Part id="lados">
+        <h2 id="lados-titulo">O que cada lado diz</h2>
+        <p className="intro">Os dois usam dados verdadeiros. Aqui, a comparação é sempre com antes de Milei.</p>
         <div className="sides">
           <article className="side melhor">
             <h3>Quem vê melhora</h3>
@@ -142,16 +221,26 @@ function Answer({ files, manifest, vote }: { files: Files; manifest: Manifest; v
             <ul>{sides.worse.map((t) => <li key={t}>{t}</li>)}</ul>
           </article>
         </div>
-      </section>
+      </Part>
 
       <Unknown files={files} />
-      <Revote before={vote} />
+      <Revote before={vote} checkedAt={manifest.checkedAt} />
     </>
   )
 }
 
+function Starts({ value, onChange }: { value: StartId; onChange: (s: StartId) => void }) {
+  return (
+    <div className="starts" role="group" aria-label="Comparar o dado mais recente com">
+      {STARTS.map((s) => (
+        <button key={s.id} type="button" aria-pressed={value === s.id} onClick={() => onChange(s.id)}>{s.label}</button>
+      ))}
+    </div>
+  )
+}
+
 /** Um feixe entra, quatro saem. A cor de cada um é o veredito com o ponto de partida escolhido. */
-function Prism({ rays }: { rays: { title: string; result: Verdict }[] }) {
+function Prism({ rays }: { rays: { id: string; title: string; result: Verdict }[] }) {
   return (
     <div className="prism">
       <svg viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
@@ -163,7 +252,7 @@ function Prism({ rays }: { rays: { title: string; result: Verdict }[] }) {
       </svg>
       <ul>
         {rays.map((r) => (
-          <li key={r.title}><span>{r.title}</span> <b className={r.result}>{VERDICT_LABEL[r.result]}</b></li>
+          <li key={r.title}><a href={`#${r.id}`}>{r.title}</a> <b className={`pill ${r.result}`}>{VERDICT_LABEL[r.result]}</b></li>
         ))}
       </ul>
     </div>
@@ -172,50 +261,70 @@ function Prism({ rays }: { rays: { title: string; result: Verdict }[] }) {
 
 type Row = { measure: Measure; c: Comparison }
 
-function Card({ topic, rows, result, files }: { topic: Topic; rows: Row[]; result: Verdict; files: Files }) {
+function TopicPart({ topic, rows, result, files, start, onStart }: {
+  topic: Topic; rows: Row[]; result: Verdict; files: Files; start: StartId; onStart: (s: StartId) => void
+}) {
   const [head, ...rest] = rows as [Row, ...Row[]]
   return (
-    <article className="card">
-      <div className="card-head">
-        <h3>{topic.title}</h3>
-        <b className={`pill ${result}`}>{VERDICT_LABEL[result]}</b>
+    <Part id={topic.id} className="topic">
+      <div className="topic-head">
+        <h2 id={`${topic.id}-titulo`}>{topic.question}</h2>
+        <b className={`pill big ${result}`} role="status">{VERDICT_LABEL[result]}</b>
       </div>
-      <h4>{head.measure.label}</h4>
-      <p className="explain">{head.measure.explain}</p>
-      <Bars row={head} files={files} />
-      <p className={`change ${head.c.status}`}>{changeText(head.measure, head.c)}</p>
-      <ul className="rows">
-        {rest.map(({ measure, c }) => {
-          const f = files[measure.id]!.frequency
-          return (
-            <li key={measure.id}>
-              <h4>{measure.label}</h4>
-              <p className={`change ${c.status}`}>{changeText(measure, c)}</p>
-              <p className="values">
-                {!c.isNow && <>{measure.format(c.from[1])} <small>{day(c.from[0], f)}</small> → </>}
-                {measure.format(c.to[1])} <small>{day(c.to[0], f)}</small>
-              </p>
-              <p className="explain">{measure.explain}</p>
-            </li>
-          )
-        })}
-      </ul>
+      <Starts value={start} onChange={onStart} />
+      <div className="topic-grid">
+        <Headline row={head} files={files} />
+        {/* Com dois indicadores, os dois recebem o mesmo peso. */}
+        {rest.length === 1 ? (
+          <Headline row={rest[0]!} files={files} />
+        ) : (
+          <ul className="rows">
+            {rest.map(({ measure, c }) => {
+              const f = files[measure.id]!.frequency
+              return (
+                <li key={measure.id}>
+                  <h3>{measure.label}</h3>
+                  <p className={`change ${c.status}`}>{changeText(measure, c)}</p>
+                  <p className="values">
+                    {!c.isNow && <>{measure.format(c.from[1])} <small>{day(c.from[0], f)}</small> → </>}
+                    {measure.format(c.to[1])} <small>{day(c.to[0], f)}</small>
+                  </p>
+                  <p className="explain">{measure.explain}</p>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </div>
       {topic.id === 'precos' && <PriceLevel files={files} />}
-      {topic.note && <p className="explain">{topic.note}</p>}
+      {topic.note && <p className="aside">{topic.note}</p>}
       <details>
         <summary>Fontes e ressalvas</summary>
-        {rows.map(({ measure }) => {
-          const file = files[measure.id]!
-          return (
-            <div key={measure.id}>
-              <h4>{file.title}</h4>
-              <p><a href={file.source.url} target="_blank" rel="noreferrer">{file.source.name}</a>. Unidade: {file.unit}.</p>
-              <ul>{file.caveats.map((t) => <li key={t}>{t}</li>)}</ul>
-            </div>
-          )
-        })}
+        <div className="sources">
+          {rows.map(({ measure }) => {
+            const file = files[measure.id]!
+            return (
+              <div key={measure.id}>
+                <h4>{file.title}</h4>
+                <p><a href={file.source.url} target="_blank" rel="noreferrer">{file.source.name}</a>. Unidade: {file.unit}.</p>
+                <ul>{file.caveats.map((t) => <li key={t}>{t}</li>)}</ul>
+              </div>
+            )
+          })}
+        </div>
       </details>
-    </article>
+    </Part>
+  )
+}
+
+function Headline({ row, files }: { row: Row; files: Files }) {
+  return (
+    <div>
+      <h3>{row.measure.label}</h3>
+      <p className="explain">{row.measure.explain}</p>
+      <Bars row={row} files={files} />
+      <p className={`change ${row.c.status}`}>{changeText(row.measure, row.c)}</p>
+    </div>
   )
 }
 
@@ -263,8 +372,8 @@ function Unknown({ files }: { files: Files }) {
   const investment = sinceBefore(files, 'investimento')
   const investmentChange = (investment.to[1] / investment.from[1] - 1) * 100
   return (
-    <section className="wrap" aria-labelledby="nao-da">
-      <h2 id="nao-da">O que ainda não dá para saber</h2>
+    <Part id="nao-da">
+      <h2 id="nao-da-titulo">O que ainda não dá para saber</h2>
       <div className="unknown">
         <article>
           <h3>Se vai durar</h3>
@@ -294,11 +403,11 @@ function Unknown({ files }: { files: Files }) {
           </ul>
         </article>
       </div>
-    </section>
+    </Part>
   )
 }
 
-function Revote({ before }: { before?: Vote }) {
+function Revote({ before, checkedAt }: { before?: Vote; checkedAt: string }) {
   const [after, setAfter] = useState<Vote>()
   const reply = !after
     ? undefined
@@ -308,9 +417,9 @@ function Revote({ before }: { before?: Vote }) {
         ? `Você manteve “${voteLabel(after)}”. Agora sabe quais dados sustentam isso e quais pesam contra.`
         : `Você foi de “${voteLabel(before)}” para “${voteLabel(after)}”.`
   return (
-    <section className="revote" aria-labelledby="de-novo">
-      <div className="wrap">
-        <h2 id="de-novo">{before ? 'Mudou de ideia?' : 'E agora, o que você acha?'}</h2>
+    <section id="de-novo" className="part revote" aria-labelledby="de-novo-titulo">
+      <div className="wrap part-body">
+        <h2 id="de-novo-titulo">{before ? 'Mudou de ideia?' : 'E agora, o que você acha?'}</h2>
         {before && <p>No começo, você respondeu “{voteLabel(before)}”. E agora?</p>}
         <div className="ballot" role="group" aria-label="Seu voto depois dos dados">
           {VOTES.map((v) => (
@@ -320,6 +429,12 @@ function Revote({ before }: { before?: Vote }) {
         <p className="reply" role="status">{reply}</p>
         <p><a href={`${import.meta.env.BASE_URL}painel/`}>Explorar todos os gráficos</a></p>
       </div>
+      <footer className="wrap">
+        <p>
+          Fontes: INDEC, BCRA e Ministério da Economia da Argentina (parte via datos.gob.ar), ArgentinaDatos e Observatório da Dívida Social da UCA.
+          Os dados podem ser revisados pelas fontes. Última coleta: {dateTime(checkedAt)}.
+        </p>
+      </footer>
     </section>
   )
 }

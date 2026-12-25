@@ -37,6 +37,7 @@ export interface Measure {
 export interface Topic {
   id: string
   title: string
+  question: string
   measures: Measure[]
   /** Quando os indicadores medem a mesma coisa e discordam, o tema é contestado, e não misto. */
   sameThing?: boolean
@@ -47,14 +48,14 @@ const pct = (v: number) => `${num(v, 1)}%`
 
 export const TOPICS: Topic[] = [
   {
-    id: 'precos', title: 'Preços',
+    id: 'precos', title: 'Preços', question: 'E os preços?',
     measures: [
       { id: 'inflacao-12m', label: 'Inflação em 12 meses', explain: 'Quanto os preços subiram em um ano.', better: 'cai', tolerance: 1, change: 'pontos', format: pct },
       { id: 'inflacao-mensal', label: 'Inflação no mês', explain: 'Quanto os preços subiram em um mês.', better: 'cai', tolerance: 0.3, change: 'pontos', format: pct },
     ],
   },
   {
-    id: 'pobreza', title: 'Pobreza', sameThing: true,
+    id: 'pobreza', title: 'Pobreza', question: 'E a pobreza?', sameThing: true,
     note: 'O INDEC é o IBGE argentino. A UCA, uma universidade católica, usa a mesma cesta de compras em outra pesquisa, menor e com mais periferias.',
     measures: [
       // O INDEC considerou 0,7 ponto não significativo e 4,1 significativo; a amostra da UCA é menor.
@@ -63,8 +64,8 @@ export const TOPICS: Topic[] = [
     ],
   },
   {
-    id: 'trabalho', title: 'Trabalho e renda',
-    note: 'Faltam aqui os informais e os aposentados. Veja o motivo no fim da página.',
+    id: 'trabalho', title: 'Trabalho e renda', question: 'E o trabalho e a renda?',
+    note: 'Faltam aqui os informais e os aposentados. O motivo está em “O que ainda não dá para saber”.',
     measures: [
       { id: 'desemprego', label: 'Desemprego', explain: 'De cada 100 pessoas que trabalham ou procuram trabalho, quantas não encontram.', better: 'cai', tolerance: 0.5, change: 'pontos', format: pct },
       { id: 'salario-real', label: 'Poder de compra do salário formal', explain: 'Salário com carteira no setor privado, descontada a inflação. Novembro de 2023 vale 100.', better: 'sobe', tolerance: 1, change: '%', format: (v) => num(v, 1) },
@@ -72,7 +73,7 @@ export const TOPICS: Topic[] = [
     ],
   },
   {
-    id: 'contas', title: 'Contas do país',
+    id: 'contas', title: 'Contas do país', question: 'E as contas do país?',
     measures: [
       { id: 'resultado-fiscal', label: 'Resultado do governo em 12 meses', explain: 'O que o governo arrecadou menos o que gastou, incluindo juros. Negativo é déficit. Em pesos, já descontada a inflação.', better: 'sobe', tolerance: 1, change: 'valor', format: (v) => `${v < 0 ? '−' : ''}${num(Math.abs(v), 1)} ${Math.abs(v) < 2 ? 'trilhão' : 'trilhões'}` },
       { id: 'pib', label: 'Tamanho da economia (PIB)', explain: 'Tudo o que o país produz. O 3º trimestre de 2023 vale 100.', better: 'sobe', tolerance: 0.5, change: '%', format: (v) => num(v, 1) },

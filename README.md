@@ -19,7 +19,7 @@ npm run dev
 
 ## Páginas
 
-- `/`: **A Argentina melhorou com Milei?** Voto, resposta em uma frase, quatro cartões e os dois lados. As regras de comparação e os vereditos ficam em `src/veredito.ts`, com testes.
+- `/`: **A Argentina melhorou com Milei?** Uma pergunta por tela: voto, resposta em uma frase, quatro temas e os dois lados. As regras de comparação e os vereditos ficam em `src/veredito.ts`, com testes.
 - `/painel/`: todos os gráficos e a comparação entre séries.
 
 O voto fica só no navegador de quem responde.
