@@ -1,0 +1,355 @@
+{
+  "checkedAt": "2026-12-25T19:09:00.145Z",
+  "series": [
+    {
+      "id": "inflacao-mensal",
+      "title": "Inflação mensal",
+      "unit": "% no mês",
+      "kind": "taxa",
+      "frequency": "M",
+      "decimals": 1,
+      "source": {
+        "name": "BCRA",
+        "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/27",
+        "seriesId": "27"
+      },
+      "indexable": false,
+      "caveats": [
+        "A cesta do IPC ainda reflete os gastos das famílias em 2004.",
+        "Entre 2007 e 2015 as estatísticas oficiais de preços foram amplamente contestadas."
+      ],
+      "lastDate": "2026-11-30",
+      "lastValue": 1.5,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "inflacao-nucleo",
+      "title": "Inflação núcleo",
+      "unit": "% no mês",
+      "kind": "taxa",
+      "frequency": "M",
+      "decimals": 1,
+      "source": {
+        "name": "INDEC, via datos.gob.ar",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INUCLEONAL_DICI_M_19",
+        "seriesId": "148.3_INUCLEONAL_DICI_M_19"
+      },
+      "indexable": false,
+      "caveats": [
+        "Calculada a partir do índice núcleo do INDEC. Costuma chegar um mês depois da inflação geral.",
+        "A cesta do IPC ainda reflete os gastos das famílias em 2004."
+      ],
+      "lastDate": "2026-10-31",
+      "lastValue": 1.5031,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "inflacao-12m",
+      "title": "Inflação em 12 meses",
+      "unit": "% em 12 meses",
+      "kind": "taxa",
+      "frequency": "M",
+      "decimals": 1,
+      "source": {
+        "name": "BCRA",
+        "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/28",
+        "seriesId": "28"
+      },
+      "indexable": false,
+      "caveats": [
+        "A cesta do IPC ainda reflete os gastos das famílias em 2004.",
+        "Entre 2007 e 2015 as estatísticas oficiais de preços foram amplamente contestadas."
+      ],
+      "lastDate": "2026-11-30",
+      "lastValue": 31.9,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "inflacao-esperada",
+      "title": "Inflação esperada",
+      "unit": "% nos próximos 12 meses",
+      "kind": "taxa",
+      "frequency": "M",
+      "decimals": 1,
+      "source": {
+        "name": "BCRA",
+        "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/29",
+        "seriesId": "29"
+      },
+      "indexable": false,
+      "caveats": [
+        "Mediana da pesquisa de expectativas do BCRA (REM). Olha para a frente: cada ponto é a previsão feita naquele mês."
+      ],
+      "lastDate": "2026-11-30",
+      "lastValue": 23.5,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "ipc",
+      "title": "Nível de preços (IPC)",
+      "unit": "índice, dez/2016 = 100",
+      "kind": "indice",
+      "frequency": "M",
+      "decimals": 0,
+      "source": {
+        "name": "INDEC, via datos.gob.ar",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNAL_DICI_M_26",
+        "seriesId": "148.3_INIVELNAL_DICI_M_26"
+      },
+      "indexable": true,
+      "caveats": [
+        "Os meses que ainda não chegaram ao datos.gob.ar são estimados com a inflação mensal publicada pelo BCRA (série 27).",
+        "A cesta do IPC ainda reflete os gastos das famílias em 2004."
+      ],
+      "lastDate": "2026-11-30",
+      "lastValue": 12977.7211,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "dolar-atacado",
+      "title": "Dólar atacado",
+      "unit": "pesos por dólar",
+      "kind": "preco",
+      "frequency": "D",
+      "decimals": 0,
+      "source": {
+        "name": "BCRA",
+        "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/5",
+        "seriesId": "5"
+      },
+      "indexable": true,
+      "caveats": [
+        "Taxa de referência do BCRA."
+      ],
+      "lastDate": "2026-12-24",
+      "lastValue": 1629.9277,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "dolar-blue",
+      "title": "Dólar blue",
+      "unit": "pesos por dólar",
+      "kind": "preco",
+      "frequency": "D",
+      "decimals": 0,
+      "source": {
+        "name": "ArgentinaDatos",
+        "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares",
+        "seriesId": "blue"
+      },
+      "indexable": true,
+      "caveats": [
+        "Mercado informal, preço de venda.",
+        "Fonte comunitária, não oficial."
+      ],
+      "lastDate": "2026-12-24",
+      "lastValue": 1705,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "dolar-ccl",
+      "title": "Dólar CCL",
+      "unit": "pesos por dólar",
+      "kind": "preco",
+      "frequency": "D",
+      "decimals": 0,
+      "source": {
+        "name": "ArgentinaDatos",
+        "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares",
+        "seriesId": "contadoconliqui"
+      },
+      "indexable": true,
+      "caveats": [
+        "Contado con liquidación: câmbio implícito em ativos negociados aqui e no exterior, preço de venda.",
+        "Fonte comunitária, não oficial."
+      ],
+      "lastDate": "2026-12-24",
+      "lastValue": 1751.3,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "banda-piso",
+      "title": "Piso da banda",
+      "unit": "pesos por dólar",
+      "kind": "preco",
+      "frequency": "D",
+      "decimals": 0,
+      "source": {
+        "name": "BCRA",
+        "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1187",
+        "seriesId": "1187"
+      },
+      "indexable": false,
+      "caveats": [
+        "Regime de bandas iniciado em 14/04/2025. Desde janeiro de 2026, os limites acompanham a inflação passada."
+      ],
+      "lastDate": "2026-12-24",
+      "lastValue": 686.51,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "banda-teto",
+      "title": "Teto da banda",
+      "unit": "pesos por dólar",
+      "kind": "preco",
+      "frequency": "D",
+      "decimals": 0,
+      "source": {
+        "name": "BCRA",
+        "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1188",
+        "seriesId": "1188"
+      },
+      "indexable": false,
+      "caveats": [
+        "Regime de bandas iniciado em 14/04/2025. Desde janeiro de 2026, os limites acompanham a inflação passada."
+      ],
+      "lastDate": "2026-12-24",
+      "lastValue": 2022.91,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "reservas-brutas",
+      "title": "Reservas internacionais brutas",
+      "unit": "milhões de US$",
+      "kind": "saldo",
+      "frequency": "D",
+      "decimals": 0,
+      "source": {
+        "name": "BCRA",
+        "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1",
+        "seriesId": "1"
+      },
+      "indexable": false,
+      "caveats": [
+        "Valor BRUTO: inclui obrigações do BCRA, como swaps e depósitos em dólares. As reservas líquidas são menores.",
+        "Dado provisório, que o BCRA pode revisar."
+      ],
+      "lastDate": "2026-12-22",
+      "lastValue": 52115,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "compras-bcra",
+      "title": "Compras de dólares pelo BCRA",
+      "unit": "milhões de US$ no mês",
+      "kind": "fluxo",
+      "frequency": "M",
+      "decimals": 0,
+      "source": {
+        "name": "BCRA",
+        "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/78",
+        "seriesId": "78"
+      },
+      "indexable": false,
+      "caveats": [
+        "Soma mensal dos fluxos diários. Valor negativo significa venda. O mês corrente é parcial."
+      ],
+      "lastDate": "2026-12-31",
+      "lastValue": 613.95,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "risco-pais",
+      "title": "Risco-país",
+      "unit": "pontos-base",
+      "kind": "taxa",
+      "frequency": "D",
+      "decimals": 0,
+      "source": {
+        "name": "ArgentinaDatos",
+        "url": "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais",
+        "seriesId": "finanzas/indices/riesgo-pais"
+      },
+      "indexable": false,
+      "caveats": [
+        "Diferença entre os juros da dívida argentina em dólares e os dos títulos dos EUA. 100 pontos = 1 ponto percentual.",
+        "Fonte comunitária, não oficial."
+      ],
+      "lastDate": "2026-12-24",
+      "lastValue": 791,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "atividade",
+      "title": "Atividade econômica (EMAE)",
+      "unit": "índice, 2004 = 100",
+      "kind": "indice",
+      "frequency": "M",
+      "decimals": 1,
+      "source": {
+        "name": "INDEC, via datos.gob.ar",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=143.3_NO_PR_2004_A_31",
+        "seriesId": "143.3_NO_PR_2004_A_31"
+      },
+      "indexable": true,
+      "caveats": [
+        "Com ajuste sazonal. O INDEC revisa os meses anteriores a cada divulgação.",
+        "O datos.gob.ar costuma publicar com atraso em relação ao INDEC."
+      ],
+      "lastDate": "2026-08-31",
+      "lastValue": 149.8907,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "credito-real",
+      "title": "Crédito ao setor privado, real",
+      "unit": "trilhões de pesos de 11/2026",
+      "kind": "saldo",
+      "frequency": "M",
+      "decimals": 1,
+      "source": {
+        "name": "BCRA",
+        "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/26",
+        "seriesId": "26"
+      },
+      "indexable": false,
+      "caveats": [
+        "Média mensal dos saldos diários, descontada a inflação pelo IPC nacional do INDEC. Termina no último mês com inflação publicada.",
+        "Inclui empréstimos em dólares convertidos a pesos, então a alta do câmbio também aumenta o saldo."
+      ],
+      "lastDate": "2026-11-30",
+      "lastValue": 153.3097,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "base-monetaria-real",
+      "title": "Base monetária, real",
+      "unit": "trilhões de pesos de 11/2026",
+      "kind": "saldo",
+      "frequency": "M",
+      "decimals": 1,
+      "source": {
+        "name": "BCRA",
+        "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/15",
+        "seriesId": "15"
+      },
+      "indexable": false,
+      "caveats": [
+        "Média mensal dos saldos diários, descontada a inflação pelo IPC nacional do INDEC. Termina no último mês com inflação publicada."
+      ],
+      "lastDate": "2026-11-30",
+      "lastValue": 47.9894,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    },
+    {
+      "id": "juros-tamar",
+      "title": "Juros TAMAR",
+      "unit": "% ao ano, nominal",
+      "kind": "taxa",
+      "frequency": "D",
+      "decimals": 1,
+      "source": {
+        "name": "BCRA",
+        "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/44",
+        "seriesId": "44"
+      },
+      "indexable": false,
+      "caveats": [
+        "Taxa nominal anual (TNA) que os bancos privados pagam em grandes depósitos em pesos. Não desconta a inflação."
+      ],
+      "lastDate": "2026-12-23",
+      "lastValue": 24.625,
+      "fetchedAt": "2026-12-25T19:09:00.145Z"
+    }
+  ]
+}

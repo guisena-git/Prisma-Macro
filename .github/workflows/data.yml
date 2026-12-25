@@ -1,0 +1,41 @@
+name: Atualizar dados
+
+on:
+  schedule:
+    # 17h17 em Buenos Aires, depois das divulgações do INDEC (16h). Fora da hora cheia, quando o GitHub atrasa mais.
+    - cron: '17 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # A coleta só usa módulos nativos do Node, então não precisa de npm ci.
+      - id: collect
+        run: node scripts/update-data.ts
+        continue-on-error: true
+      - name: Gravar no repositório
+        run: |
+          git add public/data
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Dados de $(TZ=America/Argentina/Buenos_Aires date +%F)"
+          git pull --rebase
+          git push
+      - name: Sinalizar séries que falharam
+        if: steps.collect.outcome == 'failure'
+        run: |
+          echo '::error::Uma ou mais séries não foram atualizadas. Veja o passo da coleta.'
+          exit 1
