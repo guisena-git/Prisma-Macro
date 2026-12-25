@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useManifest, useSeries } from './data.ts'
 import { dateTime, day, num } from './format.ts'
 import {
-  answer, argumentsFor, changeText, compare, sinceBefore, SERIES_IDS, startPoint, STARTS, TOPICS, VERDICT_LABEL, verdict,
+  answer, argumentsFor, changeText, compare, POVERTY_CLAIM, PRICE_CLAIM, sinceBefore, SERIES_IDS, startPoint, STARTS, TOPICS, TRICK_WHY, VERDICT_LABEL, verdict,
   type Comparison, type Files, type Measure, type StartId, type Topic, type Verdict,
 } from './veredito.ts'
 import type { Manifest } from './types.ts'
@@ -35,11 +35,11 @@ function saveVote(vote: Vote) {
   }
 }
 
-/** As telas, na ordem. O rótulo aparece na navegação lateral e no botão que leva à próxima. */
-const PARTS = [
+/** As telas, na ordem. O rótulo aparece na navegação lateral e no botão que leva à próxima. Com `cta`, esse botão é grande e usa o texto dele. */
+const PARTS: { id: string; label: string; cta?: string }[] = [
   { id: 'pergunta', label: 'A pergunta' },
   { id: 'resposta', label: 'A resposta em uma frase' },
-  { id: 'desde-quando', label: 'Desde quando?' },
+  { id: 'desde-quando', label: 'Desde quando?', cta: 'Mas tem mais...' },
   ...TOPICS.map((t) => ({ id: t.id, label: t.question })),
   { id: 'lados', label: 'O que cada lado diz?' },
   { id: 'nao-da', label: 'O que ainda não dá para saber?' },
@@ -94,7 +94,9 @@ function Part({ id, className = '', children }: { id: string; className?: string
       <div className="wrap part-body">{children}</div>
       {next && (
         <div className="wrap">
-          <button type="button" className="next" onClick={() => goTo(next.id)}>{next.label} <span aria-hidden="true">↓</span></button>
+          <button type="button" className={next.cta ? 'next cta' : 'next'} onClick={() => goTo(next.id)}>
+            {next.cta ?? <>{next.label} <span aria-hidden="true">↓</span></>}
+          </button>
         </div>
       )}
     </section>
@@ -174,10 +176,15 @@ export function Melhorou() {
 
 function Answer({ files, manifest, vote }: { files: Files; manifest: Manifest; vote?: Vote }) {
   const [start, setStart] = useState<StartId>('antes')
-  const topics = TOPICS.map((topic) => {
-    const rows = topic.measures.map((measure) => ({ measure, c: compare(files[measure.id]!, measure, start) }))
+  // O truque vale só nesta tela: os temas continuam com o ponto de partida normal.
+  const [trick, setTrick] = useState(false)
+  const judge = (from: StartId) => TOPICS.map((topic) => {
+    const rows = topic.measures.map((measure) => ({ measure, c: compare(files[measure.id]!, measure, from) }))
     return { topic, rows, result: verdict(rows.map((r) => r.c.status), topic.sameThing) }
   })
+  const topics = judge(start)
+  const shown = trick ? judge('pior') : topics
+  const worstNow = trick ? shown.flatMap((t) => t.rows.filter((r) => r.c.isNow).map((r) => r.measure.label.toLowerCase())) : []
   const stale = manifest.series.filter((s) => s.error && SERIES_IDS.includes(s.id))
   const sides = argumentsFor(files)
 
@@ -193,14 +200,31 @@ function Answer({ files, manifest, vote }: { files: Files; manifest: Manifest; v
       </Part>
 
       <Part id="desde-quando">
-        <h2 id="desde-quando-titulo">E depende de desde quando</h2>
+        <h2 id="desde-quando-titulo">Também depende de desde quando</h2>
         <p className="intro">Troque o ponto de partida e veja a resposta mudar.</p>
-        <Starts value={start} onChange={setStart} />
-        <p className="why">{STARTS.find((s) => s.id === start)!.why}</p>
-        <Prism rays={topics.map((t) => ({ id: t.topic.id, title: t.topic.title, result: t.result }))} />
+        <div className="start-line">
+          <Starts value={trick ? undefined : start} onChange={(s) => { setStart(s); setTrick(false) }} />
+          <button type="button" className="trick" aria-expanded={trick} onClick={() => setTrick(!trick)}>Mas tem um truque...</button>
+        </div>
+        <p className="why">{trick ? TRICK_WHY : STARTS.find((s) => s.id === start)!.why}</p>
+        <Prism
+          rays={shown.map((t) => ({
+            id: t.topic.id,
+            title: t.topic.title,
+            result: t.result,
+            moments: !trick ? undefined : t.rows.map(({ measure, c }) => ({
+              id: measure.id,
+              text: `${measure.short}: ${c.isNow ? 'agora' : day(c.from[0], files[measure.id]!.frequency)}`,
+            })),
+          }))}
+        />
+        {worstNow.length > 0 && (
+          <p className="why">“Agora”: o indicador está hoje no pior ponto do governo, então não há melhora a mostrar, nem com o truque. É o caso de {worstNow.join(' e ')}.</p>
+        )}
         <p className="why">
           “Misto”: uns indicadores melhoraram e outros não. “Contestado”: duas medições da mesma coisa não concordam.
         </p>
+        {trick && <Tricks files={files} />}
       </Part>
 
       {topics.map(({ topic, rows, result }) => (
@@ -230,7 +254,7 @@ function Answer({ files, manifest, vote }: { files: Files; manifest: Manifest; v
   )
 }
 
-function Starts({ value, onChange }: { value: StartId; onChange: (s: StartId) => void }) {
+function Starts({ value, onChange }: { value?: StartId; onChange: (s: StartId) => void }) {
   return (
     <div className="starts" role="group" aria-label="Comparar o dado mais recente com">
       {STARTS.map((s) => (
@@ -240,28 +264,73 @@ function Starts({ value, onChange }: { value: StartId; onChange: (s: StartId) =>
   )
 }
 
-/** Medidas em pixels, para o prisma nunca esticar: um desenho para telas largas e outro para o celular. */
+/** O mesmo truque dos dois lados: número verdadeiro, ponto de partida escolhido a dedo. */
+function Tricks({ files }: { files: Files }) {
+  const { before, peak, then } = POVERTY_CLAIM
+  const points = (v: number) => num(Math.abs(v), 1)
+  const ipc = files['ipc']!
+  const from = startPoint(ipc, 'antes', 'cai')
+  const to = ipc.points.at(-1)!
+  const monthly = files['inflacao-mensal']!
+  const top = startPoint(monthly, 'pior', 'cai')
+  const now = monthly.points.at(-1)!
+  return (
+    <div className="sides tricks">
+      <article>
+        <h3>Como o governo usa</h3>
+        <p>
+          Em setembro de 2026, o ministro da Economia, Luis Caputo, <a href={POVERTY_CLAIM.post}>destacou no X</a> a
+          queda da pobreza desde o 1º semestre de 2024, quando ela chegou ao pico: <a href={POVERTY_CLAIM.report}>de {num(peak[1], 1)}% para {num(then[1], 1)}%</a>.
+        </p>
+        <p>
+          São {points(then[1] - peak[1])} pontos a menos. Só que o pico já foi no governo Milei. Desde antes
+          dele, quando eram {num(before[1], 1)}%, a queda é de {points(then[1] - before[1])} pontos.
+        </p>
+        <p className="explain">No mesmo post, Caputo reconheceu que a pobreza subiu em relação ao semestre anterior.</p>
+      </article>
+      <article>
+        <h3>Como os críticos usam</h3>
+        <p>
+          O truque deles é somar tudo desde o começo. <a href={PRICE_CLAIM.text}>Um texto crítico</a> de junho de 2026
+          destaca que os preços subiram {num(PRICE_CLAIM.total, 1)}% desde a posse, até fevereiro.
+        </p>
+        <p>
+          O número é oficial, e hoje já está em {num((to[1] / from[1] - 1) * 100, 0)}%. Só que ele cresce enquanto houver
+          qualquer inflação{top[0] !== now[0] && <>, e por isso esconde que a alta mensal foi de {num(top[1], 1)}% em {day(top[0], 'M')} para {num(now[1], 1)}% em {day(now[0], 'M')}</>}.
+        </p>
+      </article>
+    </div>
+  )
+}
+
+/** Medidas em pixels, para o prisma nunca esticar. `tall` é a altura da linha quando ela também mostra as datas: no celular, elas ficam uma embaixo da outra. */
 const PRISMS = [
-  { name: 'wide', width: 560, apex: 190, top: 45, height: 140, first: 104, gap: 10 },
-  { name: 'narrow', width: 150, apex: 58, top: 86, height: 68, first: 112, gap: 6 },
+  { name: 'wide', width: 560, apex: 190, top: 45, height: 140, first: 104, gap: 10, tall: 60 },
+  { name: 'narrow', width: 150, apex: 58, top: 86, height: 68, first: 112, gap: 6, tall: 60 },
+  { name: 'phone', width: 150, apex: 58, top: 86, height: 68, first: 112, gap: 6, tall: 124 },
 ]
 const ROW = 60
 
 /** Um feixe entra, quatro saem. A cor de cada um é o veredito com o ponto de partida escolhido. */
-function Prism({ rays }: { rays: { id: string; title: string; result: Verdict }[] }) {
+function Prism({ rays }: { rays: { id: string; title: string; result: Verdict; moments?: { id: string; text: string }[] }[] }) {
+  const dated = rays.some((r) => r.moments)
   return (
-    <div className="prism">
-      {PRISMS.map(({ name, width, apex, top, height, first, gap }) => {
+    <div className={`prism ${dated ? 'dated' : ''}`}>
+      {PRISMS.map(({ name, width, apex, height, gap, tall, ...at }) => {
+        const row = dated ? tall : ROW
+        // Com linhas mais altas, o prisma desce para continuar no meio.
+        const top = at.top + (row - ROW) * 2
+        const first = at.first + (row - ROW) * 2
         // Triângulo equilátero.
         const half = height / Math.sqrt(3)
         const edge = (y: number) => (half * (y - top)) / height
         return (
-          <svg key={name} className={name} viewBox={`0 0 ${width} ${ROW * 4}`} width={width} height={ROW * 4} aria-hidden="true">
+          <svg key={name} className={name} viewBox={`0 0 ${width} ${row * 4}`} width={width} height={row * 4} aria-hidden="true">
             <path className="beam" d={`M0 ${first + gap * 4.5} L${apex - edge(first + gap) + 4} ${first + gap}`} />
             {rays.map((r, i) => {
               const y = first + i * gap
               const x = apex + edge(y) - 5
-              return <polygon key={r.id} className={`ray ${r.result}`} points={`${x},${y} ${width},${i * ROW + 12} ${width},${i * ROW + 48} ${x},${y + gap * 0.7}`} />
+              return <polygon key={r.id} className={`ray ${r.result}`} points={`${x},${y} ${width},${i * row + 12} ${width},${(i + 1) * row - 12} ${x},${y + gap * 0.7}`} />
             })}
             <polygon className="glass" points={`${apex},${top} ${apex + half},${top + height} ${apex - half},${top + height}`} />
           </svg>
@@ -269,7 +338,10 @@ function Prism({ rays }: { rays: { id: string; title: string; result: Verdict }[
       })}
       <ul>
         {rays.map((r) => (
-          <li key={r.id}><a href={`#${r.id}`}>{r.title}</a> <b className={`pill ${r.result}`}>{VERDICT_LABEL[r.result]}</b></li>
+          <li key={r.id}>
+            <a href={`#${r.id}`}>{r.title}</a> <b className={`pill ${r.result}`}>{VERDICT_LABEL[r.result]}</b>
+            {r.moments && <p className="moments">{r.moments.map((m) => <span key={m.id}>{m.text} </span>)}</p>}
+          </li>
         ))}
       </ul>
     </div>

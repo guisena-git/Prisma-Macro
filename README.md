@@ -22,6 +22,8 @@ npm run dev
 - `/`: **A Argentina melhorou com Milei?** Uma pergunta por tela: voto, resposta em uma frase, quatro temas e os dois lados. As regras de comparação e os vereditos ficam em `src/veredito.ts`, com testes.
 - `/painel/`: todos os gráficos e a comparação entre séries.
 
+O pior momento de cada indicador não é um ponto de partida normal: aparece só em "Mas tem um truque...", com a data e exemplos com fonte dos dois lados.
+
 O voto fica só no navegador de quem responde.
 
 ## Como funciona

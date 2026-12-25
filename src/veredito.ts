@@ -7,14 +7,11 @@ export type StartId = 'antes' | 'pior' | 'ano'
 export type Status = 'melhor' | 'pior' | 'igual'
 export type Verdict = Status | 'misto' | 'contestado'
 
+/** Os pontos de partida normais. O 'pior' fica fora daqui: só aparece no botão "Mas tem um truque...". */
 export const STARTS: { id: StartId; label: string; why: string }[] = [
   {
     id: 'antes', label: 'Antes de Milei',
     why: 'É o ponto de partida padrão porque mostra o que mudou no governo inteiro. Usamos o último dado anterior à posse, em 10 de dezembro de 2023. A pobreza do INDEC só existe por semestre, então vale o 2º de 2023, que inclui as três primeiras semanas do governo.',
-  },
-  {
-    id: 'pior', label: 'O pior momento',
-    why: 'Compara com o pior dado de cada indicador já no governo Milei. Quase tudo parece melhor quando se parte do fundo do poço, por isso esta escolha favorece quem quer mostrar melhora.',
   },
   {
     id: 'ano', label: 'Há um ano',
@@ -22,9 +19,23 @@ export const STARTS: { id: StartId; label: string; why: string }[] = [
   },
 ]
 
+export const TRICK_WHY = 'Agora cada indicador é comparado com o pior dado dele no governo Milei, na data que aparece ao lado. Quem parte do fundo do poço quase sempre mostra melhora.'
+
+/** Os posts e textos citados no truque. Números do INDEC no dia da publicação; os testes conferem com a série. */
+export const POVERTY_CLAIM = {
+  before: ['2023-12-31', 41.7], peak: ['2024-06-30', 52.9], then: ['2026-06-30', 32.3],
+  post: 'https://x.com/LuisCaputoAR/status/2103205810708824503',
+  report: 'https://www.infobae.com/economia/2026/09/24/que-dijo-caputo-tras-el-aumento-de-la-pobreza-y-la-indigencia-en-el-primer-semestre-de-2026/',
+} as const
+export const PRICE_CLAIM = {
+  to: '2026-02-28', total: 280.5, text: 'https://mercadotec.com.ar/blog/inflacion-acumulada-milei',
+} as const
+
 export interface Measure {
   id: string
   label: string
+  /** Nome curto, para quando vários indicadores dividem uma linha. */
+  short: string
   /** O que é, em linguagem comum. */
   explain: string
   better: 'sobe' | 'cai'
@@ -50,8 +61,8 @@ export const TOPICS: Topic[] = [
   {
     id: 'precos', title: 'Preços', question: 'E os preços?',
     measures: [
-      { id: 'inflacao-12m', label: 'Inflação em 12 meses', explain: 'Quanto os preços subiram em um ano.', better: 'cai', tolerance: 1, change: 'pontos', format: pct },
-      { id: 'inflacao-mensal', label: 'Inflação no mês', explain: 'Quanto os preços subiram em um mês.', better: 'cai', tolerance: 0.3, change: 'pontos', format: pct },
+      { id: 'inflacao-12m', short: 'Em 12 meses', label: 'Inflação em 12 meses', explain: 'Quanto os preços subiram em um ano.', better: 'cai', tolerance: 1, change: 'pontos', format: pct },
+      { id: 'inflacao-mensal', short: 'No mês', label: 'Inflação no mês', explain: 'Quanto os preços subiram em um mês.', better: 'cai', tolerance: 0.3, change: 'pontos', format: pct },
     ],
   },
   {
@@ -59,26 +70,26 @@ export const TOPICS: Topic[] = [
     note: 'O INDEC é o IBGE argentino. A UCA, uma universidade católica, usa a mesma cesta de compras em outra pesquisa, menor e com mais periferias.',
     measures: [
       // O INDEC considerou 0,7 ponto não significativo e 4,1 significativo; a amostra da UCA é menor.
-      { id: 'pobreza', label: 'Medição oficial, do INDEC', explain: 'Pessoas em lares cuja renda não paga uma cesta básica de alimentos e serviços.', better: 'cai', tolerance: 2, change: 'pontos', format: pct },
-      { id: 'pobreza-uca', label: 'Medição da UCA', explain: 'A mesma pergunta, feita por uma universidade.', better: 'cai', tolerance: 2, change: 'pontos', format: pct },
+      { id: 'pobreza', short: 'INDEC', label: 'Medição oficial, do INDEC', explain: 'Pessoas em lares cuja renda não paga uma cesta básica de alimentos e serviços.', better: 'cai', tolerance: 2, change: 'pontos', format: pct },
+      { id: 'pobreza-uca', short: 'UCA', label: 'Medição da UCA', explain: 'A mesma pergunta, feita por uma universidade.', better: 'cai', tolerance: 2, change: 'pontos', format: pct },
     ],
   },
   {
     id: 'trabalho', title: 'Trabalho e renda', question: 'E o trabalho e a renda?',
     note: 'Faltam aqui os informais e os aposentados. O motivo está em “O que ainda não dá para saber”.',
     measures: [
-      { id: 'desemprego', label: 'Desemprego', explain: 'De cada 100 pessoas que trabalham ou procuram trabalho, quantas não encontram.', better: 'cai', tolerance: 0.5, change: 'pontos', format: pct },
-      { id: 'salario-real', label: 'Poder de compra do salário formal', explain: 'Salário com carteira no setor privado, descontada a inflação. Novembro de 2023 vale 100.', better: 'sobe', tolerance: 1, change: '%', format: (v) => num(v, 1) },
-      { id: 'emprego-formal', label: 'Vagas formais no setor privado', explain: 'Empregados com carteira.', better: 'sobe', tolerance: 0.5, change: '%', format: (v) => `${num(v, 2)} mi` },
+      { id: 'desemprego', short: 'Desemprego', label: 'Desemprego', explain: 'De cada 100 pessoas que trabalham ou procuram trabalho, quantas não encontram.', better: 'cai', tolerance: 0.5, change: 'pontos', format: pct },
+      { id: 'salario-real', short: 'Salário', label: 'Poder de compra do salário formal', explain: 'Salário com carteira no setor privado, descontada a inflação. Novembro de 2023 vale 100.', better: 'sobe', tolerance: 1, change: '%', format: (v) => num(v, 1) },
+      { id: 'emprego-formal', short: 'Vagas', label: 'Vagas formais no setor privado', explain: 'Empregados com carteira.', better: 'sobe', tolerance: 0.5, change: '%', format: (v) => `${num(v, 2)} mi` },
     ],
   },
   {
     id: 'contas', title: 'Contas do país', question: 'E as contas do país?',
     measures: [
-      { id: 'resultado-fiscal', label: 'Resultado do governo em 12 meses', explain: 'O que o governo arrecadou menos o que gastou, incluindo juros. Negativo é déficit. Em pesos, já descontada a inflação.', better: 'sobe', tolerance: 1, change: 'valor', format: (v) => `${v < 0 ? '−' : ''}${num(Math.abs(v), 1)} ${Math.abs(v) < 2 ? 'trilhão' : 'trilhões'}` },
-      { id: 'pib', label: 'Tamanho da economia (PIB)', explain: 'Tudo o que o país produz. O 3º trimestre de 2023 vale 100.', better: 'sobe', tolerance: 0.5, change: '%', format: (v) => num(v, 1) },
-      { id: 'investimento', label: 'Investimento', explain: 'Gasto em máquinas e obras, que ajuda a economia a crescer depois. O 3º trimestre de 2023 vale 100.', better: 'sobe', tolerance: 2, change: '%', format: (v) => num(v, 1) },
-      { id: 'reservas-brutas', label: 'Reservas brutas em dólar', explain: 'Dólares no Banco Central, sem descontar o que ele deve. Parte veio de empréstimos.', better: 'sobe', tolerance: 2, change: '%', format: (v) => `US$ ${num(v / 1000, 1)} bi` },
+      { id: 'resultado-fiscal', short: 'Fiscal', label: 'Resultado do governo em 12 meses', explain: 'O que o governo arrecadou menos o que gastou, incluindo juros. Negativo é déficit. Em pesos, já descontada a inflação.', better: 'sobe', tolerance: 1, change: 'valor', format: (v) => `${v < 0 ? '−' : ''}${num(Math.abs(v), 1)} ${Math.abs(v) < 2 ? 'trilhão' : 'trilhões'}` },
+      { id: 'pib', short: 'PIB', label: 'Tamanho da economia (PIB)', explain: 'Tudo o que o país produz. O 3º trimestre de 2023 vale 100.', better: 'sobe', tolerance: 0.5, change: '%', format: (v) => num(v, 1) },
+      { id: 'investimento', short: 'Investimento', label: 'Investimento', explain: 'Gasto em máquinas e obras, que ajuda a economia a crescer depois. O 3º trimestre de 2023 vale 100.', better: 'sobe', tolerance: 2, change: '%', format: (v) => num(v, 1) },
+      { id: 'reservas-brutas', short: 'Reservas', label: 'Reservas brutas em dólar', explain: 'Dólares no Banco Central, sem descontar o que ele deve. Parte veio de empréstimos.', better: 'sobe', tolerance: 2, change: '%', format: (v) => `US$ ${num(v / 1000, 1)} bi` },
     ],
   },
 ]
