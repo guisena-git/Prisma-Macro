@@ -110,7 +110,8 @@ function Steps() {
       (entries) => {
         for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id)
       },
-      { rootMargin: '-50% 0px -49% 0px' },
+      // Sem `root` explícito, o navegador ignora a margem quando a página está dentro de um iframe de outro site.
+      { root: document, rootMargin: '-50% 0px -49% 0px' },
     )
     for (const p of PARTS) {
       const el = document.getElementById(p.id)
