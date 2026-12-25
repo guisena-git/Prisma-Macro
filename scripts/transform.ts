@@ -19,6 +19,53 @@ export function toMonthEnd(points: Point[]): Point[] {
   return normalize(points.map(([d, v]) => [monthEnd(d), v]))
 }
 
+/** O datos.gob.ar data cada trimestre pelo primeiro dia dele; o site usa o último. */
+export function toQuarterEnd(points: Point[]): Point[] {
+  return normalize(points.map(([d, v]) => {
+    const [y, m] = d.split('-').map(Number) as [number, number]
+    return [new Date(Date.UTC(y, m + 2, 0)).toISOString().slice(0, 10), v]
+  }))
+}
+
+/** Para séries datadas pelo dia seguinte ao fim do período. */
+export function dayBefore(points: Point[]): Point[] {
+  return normalize(points.map(([d, v]) => {
+    const date = new Date(`${d}T00:00Z`)
+    date.setUTCDate(date.getUTCDate() - 1)
+    return [date.toISOString().slice(0, 10), v]
+  }))
+}
+
+/** Lança erro se um valor já conferido não estiver na data esperada, sinal de que a fonte mudou a forma de datar. */
+export function assertAnchor(points: Point[], [date, value]: Point): Point[] {
+  const found = points.find(([d]) => d === date)?.[1]
+  if (found === undefined || Math.abs(found - value) > 0.05)
+    throw new Error(`esperava ${value} em ${date} e encontrei ${found ?? 'nada'}: a fonte pode ter mudado as datas`)
+  return points
+}
+
+/** Soma dos últimos 12 meses. Exige 12 meses seguidos. */
+export function rolling12(points: Point[]): Point[] {
+  return points.flatMap(([d], i): Point[] => {
+    const window = points.slice(i - 11, i + 1)
+    if (i < 11 || monthsBetween(window[0]![0], d) !== 11) return []
+    return [[d, sum(window.map(([, v]) => v))]]
+  })
+}
+
+function monthsBetween(a: string, b: string): number {
+  const [ya, ma] = a.split('-').map(Number) as [number, number]
+  const [yb, mb] = b.split('-').map(Number) as [number, number]
+  return (yb - ya) * 12 + mb - ma
+}
+
+/** Reescala para 100 na data dada. */
+export function indexTo(points: Point[], date: string): Point[] {
+  const base = points.find(([d]) => d === date)?.[1]
+  if (!base) throw new Error(`sem valor em ${date} para servir de base`)
+  return points.map(([d, v]) => [d, (v / base) * 100])
+}
+
 function byMonth(points: Point[]): Map<string, number[]> {
   const months = new Map<string, number[]>()
   for (const [d, v] of points) {

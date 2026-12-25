@@ -1,0 +1,50 @@
+{
+  "id": "pobreza",
+  "title": "Pobreza (INDEC)",
+  "unit": "% das pessoas",
+  "kind": "taxa",
+  "frequency": "S",
+  "decimals": 1,
+  "source": {
+    "name": "INDEC, via datos.gob.ar",
+    "url": "https://apis.datos.gob.ar/series/api/series/?ids=64.2_POBLACION_NUA_0_0_34_74",
+    "seriesId": "64.2_POBLACION_NUA_0_0_34_74"
+  },
+  "indexable": false,
+  "caveats": [
+    "Pessoas em lares cuja renda não paga a cesta básica total, em 31 áreas urbanas.",
+    "Pesquisadores contestam o tamanho da queda: a cesta reflete hábitos de 2004 e a pesquisa passou a captar melhor a renda.",
+    "O datos.gob.ar data cada semestre pelo dia seguinte ao fim dele. Aqui a data foi corrigida e conferida com o relatório do INDEC."
+  ],
+  "points": [
+    ["2003-06-30",54],
+    ["2003-12-31",47.8],
+    ["2004-06-30",44.3],
+    ["2004-12-31",40.2],
+    ["2005-06-30",38.9],
+    ["2005-12-31",33.8],
+    ["2006-06-30",31.4],
+    ["2006-12-31",26.9],
+    ["2016-06-30",32.2],
+    ["2016-12-31",30.3],
+    ["2017-06-30",28.6],
+    ["2017-12-31",25.7],
+    ["2018-06-30",27.3],
+    ["2018-12-31",32],
+    ["2019-06-30",35.4],
+    ["2019-12-31",35.5],
+    ["2020-06-30",40.9],
+    ["2020-12-31",42],
+    ["2021-06-30",40.6],
+    ["2021-12-31",37.3],
+    ["2022-06-30",36.5],
+    ["2022-12-31",39.2],
+    ["2023-06-30",40.1],
+    ["2023-12-31",41.7],
+    ["2024-06-30",52.9],
+    ["2024-12-31",38.1],
+    ["2025-06-30",31.6],
+    ["2025-12-31",28.2],
+    ["2026-06-30",32.3]
+  ]
+}

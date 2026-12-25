@@ -1,14 +1,17 @@
-/** [data AAAA-MM-DD, valor]. Séries mensais usam sempre o último dia do mês. */
+/** [data AAAA-MM-DD, valor]. Séries mensais, trimestrais e semestrais usam o último dia do período. */
 export type Point = [string, number]
 
 export type Kind = 'taxa' | 'saldo' | 'fluxo' | 'preco' | 'indice'
+
+/** Diária, mensal, trimestral ou semestral. */
+export type Frequency = 'D' | 'M' | 'T' | 'S'
 
 export interface SeriesMeta {
   id: string
   title: string
   unit: string
   kind: Kind
-  frequency: 'D' | 'M'
+  frequency: Frequency
   decimals: number
   source: { name: string; url: string; seriesId: string }
   caveats: string[]
