@@ -240,20 +240,36 @@ function Starts({ value, onChange }: { value: StartId; onChange: (s: StartId) =>
   )
 }
 
+/** Medidas em pixels, para o prisma nunca esticar: um desenho para telas largas e outro para o celular. */
+const PRISMS = [
+  { name: 'wide', width: 560, apex: 190, top: 45, height: 140, first: 104, gap: 10 },
+  { name: 'narrow', width: 150, apex: 58, top: 86, height: 68, first: 112, gap: 6 },
+]
+const ROW = 60
+
 /** Um feixe entra, quatro saem. A cor de cada um é o veredito com o ponto de partida escolhido. */
 function Prism({ rays }: { rays: { id: string; title: string; result: Verdict }[] }) {
   return (
     <div className="prism">
-      <svg viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
-        <path className="beam" d="M0 150 L118 120" />
-        {rays.map((r, i) => (
-          <polygon key={r.title} className={`ray ${r.result}`} points={`${168 + i * 6},${104 + i * 11} 400,${i * 60 + 12} 400,${i * 60 + 48} ${168 + i * 6},${111 + i * 11}`} />
-        ))}
-        <polygon className="glass" points="150,40 222,190 78,190" />
-      </svg>
+      {PRISMS.map(({ name, width, apex, top, height, first, gap }) => {
+        // Triângulo equilátero.
+        const half = height / Math.sqrt(3)
+        const edge = (y: number) => (half * (y - top)) / height
+        return (
+          <svg key={name} className={name} viewBox={`0 0 ${width} ${ROW * 4}`} width={width} height={ROW * 4} aria-hidden="true">
+            <path className="beam" d={`M0 ${first + gap * 4.5} L${apex - edge(first + gap) + 4} ${first + gap}`} />
+            {rays.map((r, i) => {
+              const y = first + i * gap
+              const x = apex + edge(y) - 5
+              return <polygon key={r.id} className={`ray ${r.result}`} points={`${x},${y} ${width},${i * ROW + 12} ${width},${i * ROW + 48} ${x},${y + gap * 0.7}`} />
+            })}
+            <polygon className="glass" points={`${apex},${top} ${apex + half},${top + height} ${apex - half},${top + height}`} />
+          </svg>
+        )
+      })}
       <ul>
         {rays.map((r) => (
-          <li key={r.title}><a href={`#${r.id}`}>{r.title}</a> <b className={`pill ${r.result}`}>{VERDICT_LABEL[r.result]}</b></li>
+          <li key={r.id}><a href={`#${r.id}`}>{r.title}</a> <b className={`pill ${r.result}`}>{VERDICT_LABEL[r.result]}</b></li>
         ))}
       </ul>
     </div>
@@ -284,13 +300,17 @@ function TopicPart({ topic, rows, result, files, start, onStart }: {
               const f = files[measure.id]!.frequency
               return (
                 <li key={measure.id}>
-                  <h3>{measure.label}</h3>
-                  <p className={`change ${c.status}`}>{changeText(measure, c)}</p>
-                  <p className="values">
-                    {!c.isNow && <>{measure.format(c.from[1])} <small>{day(c.from[0], f)}</small> → </>}
-                    {measure.format(c.to[1])} <small>{day(c.to[0], f)}</small>
-                  </p>
-                  <p className="explain">{measure.explain}</p>
+                  <details className="row">
+                    <summary>
+                      <h3>{measure.label}</h3>
+                      <span className={`change ${c.status}`}>{changeText(measure, c)}</span>
+                    </summary>
+                    <p className="values">
+                      {!c.isNow && <>{measure.format(c.from[1])} <small>{day(c.from[0], f)}</small> → </>}
+                      {measure.format(c.to[1])} <small>{day(c.to[0], f)}</small>
+                    </p>
+                    <p className="explain">{measure.explain}</p>
+                  </details>
                 </li>
               )
             })}
