@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-25T19:09:00.145Z",
+  "checkedAt": "2026-12-25T19:09:44.122Z",
   "series": [
     {
       "id": "inflacao-mensal",
@@ -20,7 +20,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 1.5,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "inflacao-nucleo",
@@ -41,7 +41,7 @@
       ],
       "lastDate": "2026-10-31",
       "lastValue": 1.5031,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "inflacao-12m",
@@ -62,7 +62,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 31.9,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "inflacao-esperada",
@@ -82,7 +82,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 23.5,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "ipc",
@@ -103,7 +103,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 12977.7211,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "dolar-atacado",
@@ -123,7 +123,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 1629.9277,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "dolar-blue",
@@ -144,7 +144,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 1705,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "dolar-ccl",
@@ -165,7 +165,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 1751.3,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "banda-piso",
@@ -185,7 +185,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 686.51,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "banda-teto",
@@ -205,7 +205,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 2022.91,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "reservas-brutas",
@@ -226,7 +226,7 @@
       ],
       "lastDate": "2026-12-22",
       "lastValue": 52115,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "compras-bcra",
@@ -246,7 +246,7 @@
       ],
       "lastDate": "2026-12-31",
       "lastValue": 613.95,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "risco-pais",
@@ -267,7 +267,7 @@
       ],
       "lastDate": "2026-12-24",
       "lastValue": 791,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "atividade",
@@ -288,7 +288,7 @@
       ],
       "lastDate": "2026-08-31",
       "lastValue": 149.8907,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "credito-real",
@@ -309,7 +309,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 153.3097,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "base-monetaria-real",
@@ -329,7 +329,7 @@
       ],
       "lastDate": "2026-11-30",
       "lastValue": 47.9894,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     },
     {
       "id": "juros-tamar",
@@ -349,7 +349,7 @@
       ],
       "lastDate": "2026-12-23",
       "lastValue": 24.625,
-      "fetchedAt": "2026-12-25T19:09:00.145Z"
+      "fetchedAt": "2026-12-25T19:09:44.122Z"
     }
   ]
 }
