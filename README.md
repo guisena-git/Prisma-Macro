@@ -49,4 +49,4 @@ Ficam em `scripts/manual.ts`, porque não encontramos uma API para eles. Atualiz
 
 ## Publicar no Cloudflare Pages
 
-Conecte o repositório e use `npm run build` como comando de build e `dist` como pasta de saída. Defina a variável `NODE_VERSION` como `24`.
+Conecte o repositório e use `npm run build` como comando de build e `dist` como pasta de saída. A versão do Node vem do arquivo `.node-version`.
