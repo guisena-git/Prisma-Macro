@@ -291,8 +291,8 @@ function Tricks({ files }: { files: Files }) {
       <article>
         <h3>Como os críticos usam</h3>
         <p>
-          O truque deles é somar tudo desde o começo. <a href={PRICE_CLAIM.text}>Um texto crítico</a> de junho de 2026
-          destaca que os preços subiram {num(PRICE_CLAIM.total, 1)}% desde a posse, até fevereiro.
+          O truque deles é somar tudo desde o começo. Em agosto de 2026, a Revista Fórum, site brasileiro crítico a
+          Milei, <a href={PRICE_CLAIM.post}>destacou no X</a> a inflação acumulada no governo: <a href={PRICE_CLAIM.report}>{num(PRICE_CLAIM.total, 1)}% até julho</a>.
         </p>
         <p>
           O número é oficial, e hoje já está em {num((to[1] / from[1] - 1) * 100, 0)}%. Só que ele cresce enquanto houver

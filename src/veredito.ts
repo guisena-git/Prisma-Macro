@@ -28,7 +28,9 @@ export const POVERTY_CLAIM = {
   report: 'https://www.infobae.com/economia/2026/09/24/que-dijo-caputo-tras-el-aumento-de-la-pobreza-y-la-indigencia-en-el-primer-semestre-de-2026/',
 } as const
 export const PRICE_CLAIM = {
-  to: '2026-02-28', total: 280.5, text: 'https://mercadotec.com.ar/blog/inflacion-acumulada-milei',
+  to: '2026-07-31', total: 328.8,
+  post: 'https://x.com/revistaforum/status/2089736001216532829',
+  report: 'https://revistaforum.com.br/economia/milei-inflacao-ipc/',
 } as const
 
 export interface Measure {
