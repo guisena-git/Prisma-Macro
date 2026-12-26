@@ -113,6 +113,23 @@ export function extendIndex(index: Point[], changes: Point[]): Point[] {
   }
 }
 
+/** Leva cada ponto mensal `months` meses para trás, até o mês em que ele foi medido. */
+export function shiftBack(points: Point[], months: number): Point[] {
+  return points.map(([d, v]) => {
+    const [y, m] = d.split('-').map(Number) as [number, number]
+    return [new Date(Date.UTC(y, m - months, 0)).toISOString().slice(0, 10), v]
+  })
+}
+
+/** Média de cada mês com os dois anteriores. Exige três meses seguidos. */
+export function rolling3(points: Point[]): Point[] {
+  return points.flatMap(([d], i): Point[] => {
+    const window = points.slice(i - 2, i + 1)
+    if (i < 2 || monthsBetween(window[0]![0], d) !== 2) return []
+    return [[d, sum(window.map(([, v]) => v)) / 3]]
+  })
+}
+
 /** Leva valores nominais mensais a preços do último mês do índice. Meses sem índice são omitidos. */
 export function deflate(nominal: Point[], index: Point[]): Point[] {
   const base = index.at(-1)?.[1]

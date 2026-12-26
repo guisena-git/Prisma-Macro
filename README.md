@@ -20,7 +20,7 @@ npm run dev
 ## Páginas
 
 - `/`: **A Argentina melhorou com Milei?** Uma pergunta por tela: voto, resposta em uma frase, quatro temas e os dois lados. As regras de comparação e os vereditos ficam em `src/veredito.ts`, com testes.
-- `/painel/`: todos os gráficos e a comparação entre séries.
+- `/painel/`: todos os gráficos e a comparação entre séries. Por enquanto a página inicial não tem links para ele (`SHOW_PANEL` em `src/Melhorou.tsx`).
 
 O pior momento de cada indicador não é um ponto de partida normal: aparece só em "Mas tem um truque...", com a data e exemplos com fonte dos dois lados.
 
@@ -43,6 +43,8 @@ Ficam em `scripts/manual.ts`, porque não encontramos uma API para eles. Atualiz
 
 ## Regras dos dados
 
+- O veredito segue a fonte oficial. Quando outra medição séria mostra uma mudança clara que a oficial não mostra, a página diz que as fontes divergem. Se a oficial está parada e uma estimativa mais recente confirma a outra medição, o veredito acompanha as duas. Hoje isso vale para a pobreza "Há um ano" (`POVERTY_RECENT`), até sair a taxa oficial do 2º semestre de 2026, em 31/03/2027.
+- O índice de salários dos informais sai com cinco meses de atraso. O site leva cada valor ao trimestre em que foi medido e desconta a inflação desse trimestre.
 - Valores em pesos (crédito e base monetária) são descontados da inflação.
 - O datos.gob.ar data a pobreza pelo dia seguinte ao fim do semestre. A coleta corrige e falha se a fonte mudar esse padrão.
 - As reservas são as **brutas**. As líquidas ainda não estão no site.

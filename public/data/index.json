@@ -387,7 +387,7 @@
       },
       "indexable": false,
       "caveats": [
-        "Medida só no 3º trimestre de cada ano. Usa a mesma cesta do INDEC, com outra pesquisa: amostra menor e mais periferias.",
+        "Medida uma vez por ano, entre julho e outubro. Em 2026, a pesquisa foi a campo em outubro e novembro. Usa a mesma cesta do INDEC, com outra pesquisa: amostra menor e mais periferias.",
         "Copiada à mão da publicação original e conferida em 25/12/2026. Não se atualiza sozinha."
       ],
       "lastDate": "2026-09-30",
@@ -435,6 +435,29 @@
       "lastDate": "2026-08-31",
       "lastValue": 97.6897,
       "fetchedAt": "2026-12-25T19:56:14.596Z"
+    },
+    {
+      "id": "salario-informal",
+      "title": "Salário informal por hora, real",
+      "unit": "índice, set a nov/2023 = 100",
+      "kind": "indice",
+      "frequency": "M",
+      "decimals": 1,
+      "source": {
+        "name": "INDEC, via datos.gob.ar",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=149.1_SOR_PRIADO_OCTU_0_28",
+        "seriesId": "149.1_SOR_PRIADO_OCTU_0_28"
+      },
+      "indexable": true,
+      "caveats": [
+        "Índice de salários do INDEC para empregados sem registro do setor privado, por hora, descontada a inflação. Não inclui quem trabalha por conta própria.",
+        "Os dados dos informais saem com cinco meses de atraso; já ajustamos. Cada ponto é a média de três meses, até o mês indicado, e desconta a inflação desses mesmos meses.",
+        "Vem de perguntas sobre renda feitas às famílias, em uma pesquisa por amostra. O salário formal privado vem de outra pesquisa do INDEC, feita todo mês com empresas.",
+        "A cesta do IPC ainda reflete os gastos das famílias em 2004."
+      ],
+      "lastDate": "2026-06-30",
+      "lastValue": 129.6274,
+      "fetchedAt": "2026-12-26T00:08:29.544Z"
     },
     {
       "id": "emprego-formal",

@@ -89,3 +89,13 @@ const indexed = (column: 1 | 2): Point[] => {
 }
 export const gdpIndex = () => indexed(1)
 export const investmentIndex = () => indexed(2)
+
+/**
+ * INDEC, Índice de Salários, privado não registrado: [mês do índice, valor]. Meses que ainda não chegaram ao datos.gob.ar;
+ * quando chegarem, o valor da API substitui estes.
+ * https://www.indec.gob.ar/ftp/cuadros/sociedad/variaciones_salarios_12_26.xls
+ */
+export const INFORMAL_WAGES_AHEAD: Point[] = [
+  ['2026-09-30', 11910.13],
+  ['2026-10-31', 11888.9],
+]
