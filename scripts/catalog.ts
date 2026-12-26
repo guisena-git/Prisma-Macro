@@ -3,10 +3,10 @@ import {
   argentinaDatosUrl, bcra, bcraUrl, countryRisk, datosGobAr, datosUrl, dollar,
 } from './sources.ts'
 import {
-  CHECKED_AT, GDP_SOURCE, gdpIndex, investmentIndex, UCA_POVERTY, UCA_SOURCE, UNEMPLOYMENT_AHEAD,
+  CHECKED_AT, GDP_SOURCE, gdpIndex, INFORMAL_WAGES_AHEAD, investmentIndex, UCA_POVERTY, UCA_SOURCE, UNEMPLOYMENT_AHEAD,
 } from './manual.ts'
 import {
-  assertAnchor, dayBefore, deflate, extendIndex, indexTo, monthlyChange, monthlyMean, monthlySum, normalize, rolling12, toMonthEnd, toQuarterEnd,
+  assertAnchor, dayBefore, deflate, extendIndex, indexTo, monthlyChange, monthlyMean, monthlySum, normalize, rolling12, rolling3, shiftBack, toMonthEnd, toQuarterEnd,
 } from './transform.ts'
 
 export interface Definition extends SeriesMeta {
@@ -20,6 +20,7 @@ const IPC_CORE = '148.3_INUCLEONAL_DICI_M_19'
 const POVERTY = '64.2_POBLACION_NUA_0_0_34_74'
 const UNEMPLOYMENT = '42.3_EPH_PUNTUATAL_0_M_30'
 const WAGES = '149.1_SOR_PRIADO_OCTU_0_25'
+const INFORMAL_WAGES = '149.1_SOR_PRIADO_OCTU_0_28'
 const JOBS = '151.1_AARIADOTAC_2012_M_26'
 const FISCAL = '452.3_RESULTADO_ERO_0_M_20_25'
 const EMAE = '143.3_NO_PR_2004_A_31'
@@ -167,7 +168,7 @@ export const catalog: Definition[] = [
   {
     id: 'pobreza-uca', title: 'Pobreza (UCA)', unit: '% das pessoas', kind: 'taxa', frequency: 'T', decimals: 1,
     source: { name: 'Observatório da Dívida Social, Universidade Católica Argentina', url: UCA_SOURCE, seriesId: 'EDSA' }, indexable: false,
-    caveats: ['Medida só no 3º trimestre de cada ano. Usa a mesma cesta do INDEC, com outra pesquisa: amostra menor e mais periferias.', MANUAL_CAVEAT],
+    caveats: ['Medida uma vez por ano, entre julho e outubro. Em 2026, a pesquisa foi a campo em outubro e novembro. Usa a mesma cesta do INDEC, com outra pesquisa: amostra menor e mais periferias.', MANUAL_CAVEAT],
     load: async () => UCA_POVERTY,
   },
   {
@@ -181,6 +182,21 @@ export const catalog: Definition[] = [
     source: fromDatos(WAGES), indexable: true,
     caveats: ['Índice de salários do INDEC para empregados registrados do setor privado, descontada a inflação. Não inclui informais, servidores nem aposentados.', BASKET_CAVEAT],
     load: async () => indexTo(deflate(toMonthEnd(await datosGobAr(WAGES)), await priceIndex()), BEFORE_MILEI),
+  },
+  {
+    id: 'salario-informal', title: 'Salário informal por hora, real', unit: 'índice, set a nov/2023 = 100', kind: 'indice', frequency: 'M', decimals: 1,
+    source: fromDatos(INFORMAL_WAGES), indexable: true,
+    caveats: [
+      'Índice de salários do INDEC para empregados sem registro do setor privado, por hora, descontada a inflação. Não inclui quem trabalha por conta própria.',
+      'Os dados dos informais saem com cinco meses de atraso; já ajustamos. Cada ponto é a média de três meses, até o mês indicado, e desconta a inflação desses mesmos meses.',
+      'Vem de perguntas sobre renda feitas às famílias, em uma pesquisa por amostra. O salário formal privado vem de outra pesquisa do INDEC, feita todo mês com empresas.',
+      BASKET_CAVEAT,
+    ],
+    // O índice de outubro usa o trimestre centrado em maio, que termina em junho: quatro meses antes.
+    load: async () => {
+      const index = normalize([...INFORMAL_WAGES_AHEAD, ...toMonthEnd(await datosGobAr(INFORMAL_WAGES))])
+      return indexTo(deflate(shiftBack(index, 4), rolling3(await priceIndex())), BEFORE_MILEI)
+    },
   },
   {
     id: 'emprego-formal', title: 'Empregos formais no setor privado', unit: 'milhões de pessoas', kind: 'saldo', frequency: 'M', decimals: 2,

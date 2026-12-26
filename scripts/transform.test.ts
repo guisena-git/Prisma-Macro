@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
-  assertAnchor, assertPlausible, dayBefore, deflate, extendIndex, indexTo, monthEnd, monthlyChange, monthlyMean, monthlySum, normalize, rolling12,
+  assertAnchor, assertPlausible, dayBefore, deflate, extendIndex, indexTo, monthEnd, monthlyChange, monthlyMean, monthlySum, normalize, rolling12, rolling3, shiftBack,
   toMonthEnd, toQuarterEnd,
 } from './transform.ts'
 
@@ -68,4 +68,9 @@ test('rolling12 exige 12 meses seguidos', () => {
 
 test('indexTo usa a data pedida como 100', () => {
   assert.deepEqual(indexTo([['2023-11-30', 50], ['2023-12-31', 40]], '2023-11-30'), [['2023-11-30', 100], ['2023-12-31', 80]])
+})
+
+test('shiftBack volta ao mês medido e rolling3 exige três meses seguidos', () => {
+  assert.deepEqual(shiftBack([['2026-10-31', 1], ['2024-03-31', 2], ['2026-06-30', 3]], 4), [['2026-06-30', 1], ['2023-11-30', 2], ['2026-02-28', 3]])
+  assert.deepEqual(rolling3([['2025-12-31', 1], ['2026-01-31', 2], ['2026-02-28', 6], ['2026-04-30', 9]]), [['2026-02-28', 3]])
 })
